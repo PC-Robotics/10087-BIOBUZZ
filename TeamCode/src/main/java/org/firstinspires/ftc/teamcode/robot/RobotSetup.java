@@ -23,10 +23,7 @@ public class RobotSetup {
      */
     public DcMotor leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive;
     public DcMotorEx intakeMotor, transferMotor;
-    public DcMotorEx flywheel;
-    public CRServo leftBoot, rightBoot, gecko;
-    public Servo elevatorServo;
-    public Servo alternatorServo;
+
     public IMU imu = null;
     public GoBildaPinpointDriver odo = null;
 
@@ -49,12 +46,7 @@ public class RobotSetup {
         rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
         transferMotor = hardwareMap.get(DcMotorEx.class, "transfer");
-        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
-        leftBoot = hardwareMap.get(CRServo.class,"left_boot");
-        rightBoot = hardwareMap.get(CRServo.class,"right_boot");
         imu = hardwareMap.get(IMU.class, "imu");
-        elevatorServo = hardwareMap.get(Servo.class, "elevator");
-        alternatorServo = hardwareMap.get(Servo.class, "alternator");
         odo = hardwareMap.get(GoBildaPinpointDriver.class, "odo");
 
         /*
@@ -77,7 +69,6 @@ public class RobotSetup {
          * through any wiring.
          */
         intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -88,17 +79,15 @@ public class RobotSetup {
          * Setting the PIDF coefficients for the flywheels
          */
         intakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(280, 0, 0, 12.1));
-        flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(280, 0, 0, 12.1));
+//        flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(280, 0, 0, 12.1));
 
         /*
          * Setting intake and flywheel directions
          */
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         transferMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+//        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        leftBoot.setDirection(DcMotorSimple.Direction.FORWARD);
-        rightBoot.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
          * Setting zeroPowerBehavior to BRAKE enables a "brake mode". This causes the motor to
@@ -111,7 +100,6 @@ public class RobotSetup {
         rightBackDrive.setZeroPowerBehavior(BRAKE);
 
         intakeMotor.setZeroPowerBehavior(BRAKE);
-        flywheel.setZeroPowerBehavior(BRAKE);
 
         /*
          * Initializing the IMU

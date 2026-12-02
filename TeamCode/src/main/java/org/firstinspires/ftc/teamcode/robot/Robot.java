@@ -30,11 +30,6 @@ public class Robot extends RobotSetup {
     public DrivetrainPID PID;
     public Odometry odometry;
     public Intake intake;
-    public Transfer transfer;
-    public TransferServos servos;
-    public Shooter shooter;
-    public Elevator elevator;
-    public Elevator alternator;
 
 
     private final List<Subsystem> subsystems = new ArrayList<>();
@@ -50,24 +45,13 @@ public class Robot extends RobotSetup {
         PID = new DrivetrainPID(this);
         odometry = new Odometry(this);
         intake = new Intake(this, intakeMotor);
-        transfer = new Transfer(this, transferMotor);
-        servos = new TransferServos(this, leftBoot, rightBoot);
-        shooter = new Shooter(this, flywheel);
-        elevator = new Elevator(this,elevatorServo);
-        alternator = new Elevator(this, alternatorServo);
-        alternator.top = 0.3;
-        alternator.bottom = 0.67;
         PID.setPIDDriveActive(true);
+
 
         subsystems.add(odometry);
         subsystems.add(PID);
         subsystems.add(drivetrain);
         subsystems.add(intake);
-        subsystems.add(transfer);
-        subsystems.add(servos);
-        subsystems.add(shooter);
-        subsystems.add(elevator);
-        subsystems.add(alternator);
 
         for (Subsystem s: subsystems){
             s.init();

@@ -79,35 +79,30 @@ public class Teleop extends OpMode {
         // CONTROLS
         if(gamepad1.right_trigger >= Intake.triggerDeadzone){
             robot.intake.setIntake(gamepad1.right_trigger);
-            robot.transfer.setTransfer(gamepad1.right_trigger);
         }
         else if(gamepad1.left_trigger >= Intake.triggerDeadzone){
             robot.intake.setIntake(-gamepad1.left_trigger);
-            robot.transfer.setTransfer(-gamepad1.left_trigger);
         }
         else {
             robot.intake.setIntake(0);
-            robot.transfer.setTransfer(0);
         }
-        if (gamepad1.crossWasPressed()) robot.servos.toggleServos();
-        if (gamepad1.triangleWasPressed()) robot.elevator.moveServo();
-        if (gamepad1.squareWasPressed()) robot.shooter.toggleShooter();
-        if (gamepad1.circleWasPressed()) robot.alternator.moveServo();
-        if(gamepad1.dpadDownWasPressed()) robot.servos.toggleServosReverse();
+//        if (gamepad1.crossWasPressed()) robot.servos.toggleServos();
+//        if (gamepad1.triangleWasPressed()) robot.elevator.moveServo();
+//        if (gamepad1.squareWasPressed()) robot.shooter.toggleShooter();
+//        if (gamepad1.circleWasPressed()) robot.alternator.moveServo();
+//        if(gamepad1.dpadDownWasPressed()) robot.servos.toggleServosReverse();
 
         // shoot macro
-        if(gamepad1.rightBumperWasPressed() && !shooting){
-            shooting = true;
-            robot.shooter.toggleShooter();
-            driveTimer.reset();
-        }
-        if(shooting && driveTimer.seconds() >= 1){
-            shooting = false;
-            robot.elevator.moveServo();
-        }
+//        if(gamepad1.rightBumperWasPressed() && !shooting){
+//            shooting = true;
+//            robot.shooter.toggleShooter();
+//            driveTimer.reset();
+//        }
+//        if(shooting && driveTimer.seconds() >= 1){
+//            shooting = false;
+//            robot.elevator.moveServo();
+//        }
 
-        if(gamepad1.dpadUpWasPressed()) robot.alternator.incrementServo(0.5);
-        if(gamepad1.dpadDownWasPressed()) robot.alternator.incrementServo(-0.5);
 
         /*
          * Show the state, motor powers, and servo positions.

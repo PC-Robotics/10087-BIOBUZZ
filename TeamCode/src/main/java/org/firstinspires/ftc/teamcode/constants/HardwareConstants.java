@@ -18,12 +18,12 @@ public class HardwareConstants {
     public static final double ELEVATOR_BOTTOM_POSITION = 0.57;
 
     /*
-     * Set the odometry pod positions relative to the point that the odometry computer tracks around.
+     * Set the odometry pod positions in mm relative to the point that the odometry computer tracks around.
      * The X pod offset refers to how far sideways from the tracking point the X (forward) odometry
      * pod is. Left of the center is a positive number, right of center is a negative number.
      * the Y pod offset refers to how far forwards from the tracking point the Y (strafe) odometry
      * pod is. forward of center is a positive number, backwards is a negative number.
      */
-    public static double X_OFFSET = 120;
-    public static double Y_OFFSET = 96;
+    public static double X_OFFSET = 130;
+    public static double Y_OFFSET = 240;
 }
