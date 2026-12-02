@@ -7,6 +7,7 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -23,6 +24,7 @@ public class RobotSetup {
      */
     public DcMotor leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive;
     public DcMotorEx intakeMotor, transferMotor;
+    public NormalizedColorSensor normalizedColorSensor;
 
     public IMU imu = null;
     public GoBildaPinpointDriver odo = null;
@@ -48,6 +50,7 @@ public class RobotSetup {
         transferMotor = hardwareMap.get(DcMotorEx.class, "transfer");
         imu = hardwareMap.get(IMU.class, "imu");
         odo = hardwareMap.get(GoBildaPinpointDriver.class, "odo");
+        normalizedColorSensor = hardwareMap.get(NormalizedColorSensor.class, "color_sensor");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,

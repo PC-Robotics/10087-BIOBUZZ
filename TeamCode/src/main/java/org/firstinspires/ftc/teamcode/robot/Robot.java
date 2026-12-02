@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.robot.subsystem.custom.ColorSensor;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Elevator;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Transfer;
@@ -30,6 +31,7 @@ public class Robot extends RobotSetup {
     public DrivetrainPID PID;
     public Odometry odometry;
     public Intake intake;
+    public ColorSensor colorSensor;
 
 
     private final List<Subsystem> subsystems = new ArrayList<>();
@@ -46,12 +48,14 @@ public class Robot extends RobotSetup {
         odometry = new Odometry(this);
         intake = new Intake(this, intakeMotor);
         PID.setPIDDriveActive(true);
+        colorSensor = new ColorSensor(this, normalizedColorSensor);
 
 
         subsystems.add(odometry);
         subsystems.add(PID);
         subsystems.add(drivetrain);
         subsystems.add(intake);
+        subsystems.add(colorSensor);
 
         for (Subsystem s: subsystems){
             s.init();
