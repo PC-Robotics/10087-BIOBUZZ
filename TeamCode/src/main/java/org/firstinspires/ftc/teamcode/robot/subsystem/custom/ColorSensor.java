@@ -22,13 +22,13 @@ public class ColorSensor extends Subsystem {
         colorSensor.setGain(gain);
     }
 
-    public String getBall(){
+    public BallType getBall(){
         NormalizedRGBA colors = colorSensor.getNormalizedColors();
         Color.colorToHSV(colors.toColor(), hsv);
 
-        if(hsv[0]<=35 || hsv[0] >= 300) return "RED";
-        else if (hsv[0] >= 150) return "BLUE";
-        else return "YELLOW";
+        if(hsv[0]<=35 || hsv[0] >= 300) return BallType.NECTAR; // Red Nectar
+        else if (hsv[0] >= 150) return BallType.NECTAR; // Blue Nectar
+        else return BallType.POLLEN; // Pollen
     }
 
     @Override

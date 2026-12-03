@@ -5,11 +5,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.ColorSensor;
-import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Elevator;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Intake;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Transfer;
-import org.firstinspires.ftc.teamcode.robot.subsystem.custom.TransferServos;
-import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Shooter;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.DrivetrainPID;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.Mecanum;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.Odometry;
@@ -31,7 +28,8 @@ public class Robot extends RobotSetup {
     public DrivetrainPID PID;
     public Odometry odometry;
     public Intake intake;
-    public ColorSensor colorSensor;
+    public ColorSensor color1/*, color2*/;
+    public Transfer transfer;
 
 
     private final List<Subsystem> subsystems = new ArrayList<>();
@@ -48,14 +46,16 @@ public class Robot extends RobotSetup {
         odometry = new Odometry(this);
         intake = new Intake(this, intakeMotor);
         PID.setPIDDriveActive(true);
-        colorSensor = new ColorSensor(this, normalizedColorSensor);
-
+        color1 = new ColorSensor(this, sensor1);
+        transfer = new Transfer(this, transferServo, color1);
+        //color2 = new ColorSensor(this, sensor2);
 
         subsystems.add(odometry);
         subsystems.add(PID);
         subsystems.add(drivetrain);
         subsystems.add(intake);
-        subsystems.add(colorSensor);
+        subsystems.add(color1);
+        subsystems.add(transfer);
 
         for (Subsystem s: subsystems){
             s.init();

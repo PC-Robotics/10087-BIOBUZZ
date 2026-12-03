@@ -1,77 +1,57 @@
 package org.firstinspires.ftc.teamcode.robot.subsystem.custom;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
+import android.graphics.Color;
+
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
-import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.INTAKE_TARGET_VELOCITY;
 
-/*
- * This class handles everything related to the two continuous rotation servos on the front of the
- * robot that spin intake wheels to suck in the artifacts.
- */
 public class Transfer extends Subsystem {
-    /*
-     * Boolean to keep track of if the intakes are running
-     */
-    private boolean TransferRunning;
-    final private DcMotorEx motor;
-    /*
-     * Constructing intakes with parent class
-     */
-    public Transfer(Robot robot, DcMotorEx motor) {
+    private final Servo servo;
+    private final ColorSensor sensor1/*, sensor2*/;
+    private final BallType[] queue = new BallType[3];
+    private int servoPos;
+    private boolean sensorActive;
+
+    public Transfer(Robot robot, Servo servo, ColorSensor sensor1/*, ColorSensor sensor2*/){
         super(robot);
-        this.motor = motor;
+        this.servo = servo;
+        this.sensor1 = sensor1;
+        //this.sensor2 = sensor2;
     }
-    /*
-     * Returns true or false depending on if the intakes are running.
-     */
-    public boolean TransferRunning(){
-        return TransferRunning;
-    }
-    /*
-     * Method for activating / deactivating the intakes.
-     */
-    public void setTransferRunning(boolean on){
-        TransferRunning = on;
-        if (on) {
-            motor.setVelocity(INTAKE_TARGET_VELOCITY);
-        } else {
-            motor.setVelocity(0);
-        }
-    }
-    /*
-     * Method for toggling the intakes to whatever they aren't currently set to. If this is being
-     * called from a teleop, use gamepad.buttonWasPressed() rather than gamepad.button, as one
-     * button press will last multiple frames and immediately toggle off the motors.
-     */
-    public void toggleTransfer(){
-        setTransferRunning(!TransferRunning());
+    public BallType getTypeAtIndex(int index){
+        return queue[index];
     }
 
-    /*
-     * Method for setting velocity of the transfer using a float value 0-1 of a trigger. Called from
-     * teleop, which makes sure trigger depression is more than the trigger deadzone, and this
-     * method snaps to max velocity if trigger depression is within a deadzone of 1.
-     */
-    public void setTransfer(double trigger){
-        double force = trigger >= 1-Intake.triggerDeadzone ? 537.7 : trigger * 537.7;
-        addToTelemetry("Transfer Force", force);
-        motor.setVelocity(force);
+    public void updateSensor(){
+        queue[0] = sensor1.getBall();
     }
 
-    /*
-     * Initializing the flywheel state to off
-     * Setting motor mode
-     */
+    public void incrementTransfer(){
+        queue[2] = queue[1];
+        queue[1] = queue[0];
+        queue[0] = null;
+        servo.setPosition(servoPos + 0.05);
+    }
+    public void deIncrementTransfer(){servo.setPosition(servoPos - 0.05);}
+    public void toggleSensor(){sensorActive = !sensorActive;}
+
     @Override
     public void init(){
-        TransferRunning = false;
-        motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        servoPos = 0;
+        queue[0] = null;
+        queue[1] = null;
+        queue[2] = null;
+        sensorActive = false;
     }
     @Override
     public void loop(){
-        addToTelemetry("Transfer running", TransferRunning);
+        if (sensorActive) updateSensor();
+        addToTelemetry("Position 0", queue[0]);
+        addToTelemetry("Position 1", queue[1]);
+        addToTelemetry("Position 2", queue[2]);
+        addToTelemetry("Sensor Active", sensorActive);
+        addToTelemetry("Tranfer Servo Position", servoPos);
     }
 }

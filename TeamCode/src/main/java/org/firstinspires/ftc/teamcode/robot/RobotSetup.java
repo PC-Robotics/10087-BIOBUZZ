@@ -4,15 +4,14 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 
 /*
  * This class handles the hardware of the robot.
@@ -23,8 +22,9 @@ public class RobotSetup {
      * Declaring hardware objects.
      */
     public DcMotor leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive;
-    public DcMotorEx intakeMotor, transferMotor;
-    public NormalizedColorSensor normalizedColorSensor;
+    public DcMotorEx intakeMotor;
+    public Servo transferServo;
+    public NormalizedColorSensor sensor1/*, sensor2*/;
 
     public IMU imu = null;
     public GoBildaPinpointDriver odo = null;
@@ -47,10 +47,11 @@ public class RobotSetup {
         leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
         rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
-        transferMotor = hardwareMap.get(DcMotorEx.class, "transfer");
+        transferServo = hardwareMap.get(Servo.class, "transfer");
+        sensor1 = hardwareMap.get(NormalizedColorSensor.class, "sensor1");
+        //sensor2 = hardwareMap.get(NormalizedColorSensor.class, "sensor2");
         imu = hardwareMap.get(IMU.class, "imu");
         odo = hardwareMap.get(GoBildaPinpointDriver.class, "odo");
-        normalizedColorSensor = hardwareMap.get(NormalizedColorSensor.class, "color_sensor");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -88,7 +89,6 @@ public class RobotSetup {
          * Setting intake and flywheel directions
          */
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        transferMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 //        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
