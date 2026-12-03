@@ -1,8 +1,7 @@
 package org.firstinspires.ftc.teamcode.robot.subsystem.custom;
 
-import android.graphics.Color;
-
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.TouchSensor;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
@@ -11,8 +10,9 @@ public class Transfer extends Subsystem {
     private final Servo servo;
     private final ColorSensor sensor1/*, sensor2*/;
     private final BallType[] queue = new BallType[3];
-    private int servoPos;
+    private double servoPos;
     private boolean sensorActive;
+
 
     public Transfer(Robot robot, Servo servo, ColorSensor sensor1/*, ColorSensor sensor2*/){
         super(robot);
@@ -32,13 +32,13 @@ public class Transfer extends Subsystem {
         queue[2] = queue[1];
         queue[1] = queue[0];
         queue[0] = null;
-        servo.setPosition(servoPos + 0.05);
+        servo.setPosition(servoPos += 0.0480);
     }
-    public void deIncrementTransfer(){
+    public void decrementTransfer(){
         queue[0] = queue[1];
         queue[1] = queue[2];
         queue[2] = null;
-        servo.setPosition(servoPos - 0.05);
+        servo.setPosition(servoPos -= 0.0480);
     }
     public void toggleSensor(){sensorActive = !sensorActive;}
 
@@ -51,12 +51,16 @@ public class Transfer extends Subsystem {
         sensorActive = false;
     }
     @Override
+    public void start(){
+        servo.setPosition(servoPos);
+    }
+    @Override
     public void loop(){
         if (sensorActive) updateSensor();
         addToTelemetry("Position 0", queue[0]);
         addToTelemetry("Position 1", queue[1]);
         addToTelemetry("Position 2", queue[2]);
         addToTelemetry("Sensor Active", sensorActive);
-        addToTelemetry("Tranfer Servo Position", servoPos);
+        addToTelemetry("Transfer Servo Position", servoPos);
     }
 }

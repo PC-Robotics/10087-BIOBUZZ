@@ -20,7 +20,7 @@ public class ColorSensor extends Subsystem {
         super(robot);
         this.colorSensor = colorSensor;
         colorSensor.setGain(gain);
-        ((SwitchableLight)colorSensor).enableLight(true);
+        //((SwitchableLight)colorSensor).enableLight(true); the robot can't do this, type can not be cast.
     }
 
     public BallType getBall(){
