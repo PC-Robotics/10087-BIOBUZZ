@@ -90,6 +90,7 @@ public class Teleop extends OpMode {
         if (gamepad1.dpadUpWasPressed()) robot.transfer.incrementTransfer();
         if (gamepad1.dpadDownWasPressed()) robot.transfer.decrementTransfer();
         if (gamepad1.circleWasPressed()) robot.transfer.toggleSensor();
+        if (gamepad1.triangleWasPressed()) robot.transfer.reload();
 
 //        if (gamepad1.crossWasPressed()) robot.servos.toggleServos();
 //        if (gamepad1.triangleWasPressed()) robot.elevator.moveServo();

@@ -20,7 +20,7 @@ public class Shooter extends Subsystem {
     /*
      * Constructing intakes with parent class
      */
-    public Shooter(Robot robot, DcMotorEx motor) {
+    public Shooter(Robot robot, DcMotorEx motor, Elevator alternator) {
         super(robot);
         this.motor = motor;
     }
@@ -48,6 +48,20 @@ public class Shooter extends Subsystem {
      */
     public void toggleShooter(){
         setShooterRunning(!shooterRunning());
+    }
+
+    public void setSize(BallType type){
+        switch (type) {
+            case POLLEN:
+
+                break;
+            case NECTAR:
+
+                break;
+            default:
+
+                break;
+        }
     }
     /*
      * Initializing the flywheel state to off

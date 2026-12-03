@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.robot.subsystem.custom;
 
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.TouchSensor;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
@@ -12,6 +12,7 @@ public class Transfer extends Subsystem {
     private final BallType[] queue = new BallType[3];
     private double servoPos;
     private boolean sensorActive;
+    private ElapsedTime rotateTimer = new ElapsedTime();
 
 
     public Transfer(Robot robot, Servo servo, ColorSensor sensor1/*, ColorSensor sensor2*/){
@@ -19,6 +20,7 @@ public class Transfer extends Subsystem {
         this.servo = servo;
         this.sensor1 = sensor1;
         //this.sensor2 = sensor2;
+        rotateTimer.reset();
     }
     public BallType getTypeAtIndex(int index){
         return queue[index];
@@ -29,10 +31,13 @@ public class Transfer extends Subsystem {
     }
 
     public void incrementTransfer(){
+        sensorActive = false;
+        rotateTimer.reset();
         queue[2] = queue[1];
         queue[1] = queue[0];
         queue[0] = null;
         servo.setPosition(servoPos += 0.0480);
+        alternateShooter();
     }
     public void decrementTransfer(){
         queue[0] = queue[1];
@@ -41,6 +46,15 @@ public class Transfer extends Subsystem {
         servo.setPosition(servoPos -= 0.0480);
     }
     public void toggleSensor(){sensorActive = !sensorActive;}
+
+    public void alternateShooter(){
+        //Robot.shooter.setSize(queue[2]); uncomment when shooter is added
+    }
+
+    public void reload(){
+        servoPos = 0;
+        servo.setPosition(servoPos);
+    }
 
     @Override
     public void init(){
@@ -57,6 +71,7 @@ public class Transfer extends Subsystem {
     @Override
     public void loop(){
         if (sensorActive) updateSensor();
+        else if (rotateTimer.seconds() >= 0.4) sensorActive = true;
         addToTelemetry("Position 0", queue[0]);
         addToTelemetry("Position 1", queue[1]);
         addToTelemetry("Position 2", queue[2]);
