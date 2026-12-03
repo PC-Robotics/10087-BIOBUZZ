@@ -25,7 +25,7 @@ public class Transfer extends Subsystem {
     }
 
     public void updateSensor(){
-        queue[0] = sensor1.getBall();
+        if(sensor1.isBall()) queue[0] = sensor1.getBall();
     }
 
     public void incrementTransfer(){
@@ -34,7 +34,12 @@ public class Transfer extends Subsystem {
         queue[0] = null;
         servo.setPosition(servoPos + 0.05);
     }
-    public void deIncrementTransfer(){servo.setPosition(servoPos - 0.05);}
+    public void deIncrementTransfer(){
+        queue[0] = queue[1];
+        queue[1] = queue[2];
+        queue[2] = null;
+        servo.setPosition(servoPos - 0.05);
+    }
     public void toggleSensor(){sensorActive = !sensorActive;}
 
     @Override
