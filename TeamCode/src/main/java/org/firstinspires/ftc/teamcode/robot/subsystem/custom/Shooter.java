@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
+import org.firstinspires.ftc.teamcode.robot.subsystem.sample.ToggleServo;
+
 import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.INTAKE_TARGET_VELOCITY;
 
 /*
@@ -20,7 +22,7 @@ public class Shooter extends Subsystem {
     /*
      * Constructing intakes with parent class
      */
-    public Shooter(Robot robot, DcMotorEx motor, Elevator alternator) {
+    public Shooter(Robot robot, DcMotorEx motor, ToggleServo alternator) {
         super(robot);
         this.motor = motor;
     }
