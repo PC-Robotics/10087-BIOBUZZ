@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.robot.Subsystem;
 /** This class provides a framework for servos that switch in between two positions.
  */
 public class ToggleServo extends Subsystem {
+    public enum Position{EXTENDED, RETRACTED}
     private final Servo servo;
     public double retracted, extended;
     private boolean isExtended; // true is extended, false is retracted
@@ -32,6 +33,20 @@ public class ToggleServo extends Subsystem {
             servo.setPosition(extended);
         }
         isExtended = !isExtended;
+    }
+
+    /** Sets the servo to either the extended or retracted position using the Position enum.
+     * @param pos position to set servo to (RETRACTED/EXTENDED)
+     */
+    public void setPos(Position pos){
+        switch (pos){
+            case EXTENDED:
+                servo.setPosition(extended);
+                break;
+            case RETRACTED:
+                servo.setPosition(retracted);
+                break;
+        }
     }
     /** Increments / decrements servo, for use in testing positions.
      * @param incrementation amount to increment servo (+/-)

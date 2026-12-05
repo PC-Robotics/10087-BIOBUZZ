@@ -19,12 +19,14 @@ public class Shooter extends Subsystem {
      */
     private boolean shooterRunning;
     final private DcMotorEx motor;
+    private ToggleServo alternator;
     /*
      * Constructing intakes with parent class
      */
     public Shooter(Robot robot, DcMotorEx motor, ToggleServo alternator) {
         super(robot);
         this.motor = motor;
+        this.alternator = alternator;
     }
     /*
      * Returns true or false depending on if the intakes are running.
@@ -55,13 +57,10 @@ public class Shooter extends Subsystem {
     public void setSize(BallType type){
         switch (type) {
             case POLLEN:
-
+                alternator.setPos(ToggleServo.Position.EXTENDED);
                 break;
             case NECTAR:
-
-                break;
-            default:
-
+                alternator.setPos(ToggleServo.Position.RETRACTED);
                 break;
         }
     }

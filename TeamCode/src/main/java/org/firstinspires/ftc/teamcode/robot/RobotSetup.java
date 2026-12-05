@@ -25,6 +25,8 @@ public class RobotSetup {
     public DcMotorEx intakeMotor;
     public Servo transferServo;
     public NormalizedColorSensor sensor1/*, sensor2*/;
+    public DcMotorEx flywheel;
+    public Servo alternatorServo;
 
     public IMU imu = null;
     public GoBildaPinpointDriver odo = null;
@@ -52,6 +54,9 @@ public class RobotSetup {
         //sensor2 = hardwareMap.get(NormalizedColorSensor.class, "sensor2");
         imu = hardwareMap.get(IMU.class, "imu");
         odo = hardwareMap.get(GoBildaPinpointDriver.class, "odo");
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        alternatorServo = hardwareMap.get(Servo.class, "alternator");
+
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -89,7 +94,7 @@ public class RobotSetup {
          * Setting intake and flywheel directions
          */
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-//        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         /*
