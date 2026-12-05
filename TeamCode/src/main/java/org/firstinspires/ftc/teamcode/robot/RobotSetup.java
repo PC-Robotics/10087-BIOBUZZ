@@ -4,6 +4,7 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
@@ -22,9 +23,10 @@ public class RobotSetup {
      * Declaring hardware objects.
      */
     public DcMotor leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive;
-    public DcMotorEx intakeMotor;
+    public DcMotorEx intakeMotor1, intakeMotor2;
     public Servo transferServo;
-    public NormalizedColorSensor sensor1/*, sensor2*/;
+    public CRServo transferCRServo1, transferCRServo2;
+    public NormalizedColorSensor sensor1, sensor2;
     public DcMotorEx flywheel;
     public Servo alternatorServo;
 
@@ -48,14 +50,17 @@ public class RobotSetup {
         rightFrontDrive = hardwareMap.get(DcMotor.class, "right_front_drive");
         leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
         rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
-        intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
+        intakeMotor1 = hardwareMap.get(DcMotorEx.class, "intake1");
+        intakeMotor2 = hardwareMap.get(DcMotorEx.class, "intake2");
         transferServo = hardwareMap.get(Servo.class, "transfer");
         sensor1 = hardwareMap.get(NormalizedColorSensor.class, "sensor1");
-        //sensor2 = hardwareMap.get(NormalizedColorSensor.class, "sensor2");
+        sensor2 = hardwareMap.get(NormalizedColorSensor.class, "sensor2");
         imu = hardwareMap.get(IMU.class, "imu");
         odo = hardwareMap.get(GoBildaPinpointDriver.class, "odo");
-        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
-        alternatorServo = hardwareMap.get(Servo.class, "alternator");
+//        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+//        alternatorServo = hardwareMap.get(Servo.class, "alternator");
+        transferCRServo1 = hardwareMap.get(CRServo.class, "transferCRServo1");
+        transferCRServo2 = hardwareMap.get(CRServo.class, "transferCRServo2");
 
 
         /*
@@ -77,7 +82,7 @@ public class RobotSetup {
          * into the port right beside the motor itself. And that the motors polarity is consistent
          * through any wiring.
          */
-        intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intakeMotor1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         leftFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rightFrontDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -87,14 +92,14 @@ public class RobotSetup {
         /*
          * Setting the PIDF coefficients for the flywheels
          */
-        intakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(280, 0, 0, 12.1));
+        intakeMotor1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(280, 0, 0, 12.1));
 //        flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(280, 0, 0, 12.1));
 
         /*
          * Setting intake and flywheel directions
          */
-        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+        intakeMotor1.setDirection(DcMotorSimple.Direction.REVERSE);
+//        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         /*
@@ -107,7 +112,7 @@ public class RobotSetup {
         leftBackDrive.setZeroPowerBehavior(BRAKE);
         rightBackDrive.setZeroPowerBehavior(BRAKE);
 
-        intakeMotor.setZeroPowerBehavior(BRAKE);
+        intakeMotor1.setZeroPowerBehavior(BRAKE);
 
         /*
          * Initializing the IMU

@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Transfer;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.DrivetrainPID;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.Mecanum;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.Odometry;
+import org.firstinspires.ftc.teamcode.robot.subsystem.sample.ToggleCRServo;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.ToggleServo;
 
 import java.util.ArrayList;
@@ -30,8 +31,9 @@ public class Robot extends RobotSetup {
     public DrivetrainPID PID;
     public Odometry odometry;
     public Intake intake;
-    public ColorSensor color1/*, color2*/;
+    public ColorSensor color1, color2;
     public Transfer transfer;
+    public ToggleCRServo transferServo1, transferServo2;
     public Shooter shooter;
     public ToggleServo alternator;
 
@@ -48,13 +50,15 @@ public class Robot extends RobotSetup {
         drivetrain = new Mecanum(this, leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive);
         PID = new DrivetrainPID(this);
         odometry = new Odometry(this);
-        intake = new Intake(this, intakeMotor);
+        intake = new Intake(this, intakeMotor1, intakeMotor2);
         PID.setPIDDriveActive(true);
         color1 = new ColorSensor(this, sensor1);
-        //color2 = new ColorSensor(this, sensor2);
-        transfer = new Transfer(this, transferServo, color1);
-        alternator = new ToggleServo(this, alternatorServo, 0.2, 0.8);
-        shooter = new Shooter(this,flywheel,alternator);
+        color2 = new ColorSensor(this, sensor2);
+        transferServo1 = new ToggleCRServo(this, transferCRServo1);
+        transferServo2 = new ToggleCRServo(this, transferCRServo2);
+        transfer = new Transfer(this, transferServo, color1, color2, transferServo1, transferServo2);
+//        alternator = new ToggleServo(this, alternatorServo, 0.2, 0.8);
+//        shooter = new Shooter(this,flywheel,alternator);
 
         subsystems.add(odometry);
         subsystems.add(PID);

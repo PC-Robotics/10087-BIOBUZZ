@@ -47,6 +47,7 @@ public class Teleop extends OpMode {
         shooting = false;
     }
 
+    //used for timers
     @Override
     public void loop(){
         robot.loop();
@@ -91,23 +92,8 @@ public class Teleop extends OpMode {
         if (gamepad1.dpadDownWasPressed()) robot.transfer.decrementTransfer();
         if (gamepad1.circleWasPressed()) robot.transfer.toggleSensor();
         if (gamepad1.triangleWasPressed()) robot.transfer.reload();
-
-//        if (gamepad1.crossWasPressed()) robot.servos.toggleServos();
-//        if (gamepad1.triangleWasPressed()) robot.elevator.moveServo();
-//        if (gamepad1.squareWasPressed()) robot.shooter.toggleShooter();
-//        if (gamepad1.circleWasPressed()) robot.alternator.moveServo();
-//        if(gamepad1.dpadDownWasPressed()) robot.servos.toggleServosReverse();
-
-        // shoot macro
-//        if(gamepad1.rightBumperWasPressed() && !shooting){
-//            shooting = true;
-//            robot.shooter.toggleShooter();
-//            driveTimer.reset();
-//        }
-//        if(shooting && driveTimer.seconds() >= 1){
-//            shooting = false;
-//            robot.elevator.moveServo();
-//        }
+        if (gamepad1.squareWasPressed()) robot.transfer.toggleServos();
+        if (gamepad1.crossWasPressed()) robot.intake.setIntakeRunning(true, false);
 
 
         /*

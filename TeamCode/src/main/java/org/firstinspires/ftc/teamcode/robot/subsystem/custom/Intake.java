@@ -16,16 +16,18 @@ public class Intake extends Subsystem {
      * Boolean to keep track of if the intakes are running
      */
     private boolean intakeRunning;
-    final private DcMotorEx motor;
+    final private DcMotorEx topMotor;
+    final private DcMotorEx bottomMotor;
 
     public static double triggerDeadzone = 0.08;
 
     /*
      * Constructing intakes with parent class
      */
-    public Intake(Robot robot, DcMotorEx motor) {
+    public Intake(Robot robot, DcMotorEx topMotor, DcMotorEx bottomMotor) {
         super(robot);
-        this.motor = motor;
+        this.topMotor = topMotor;
+        this.bottomMotor = bottomMotor;
     }
     /*
      * Returns true or false depending on if the intakes are running.
@@ -36,13 +38,12 @@ public class Intake extends Subsystem {
     /*
      * Method for activating / deactivating the intakes.
      */
-    public void setIntakeRunning(boolean on){
-        intakeRunning = on;
-        if (on) {
-            motor.setVelocity(INTAKE_TARGET_VELOCITY);
-        } else {
-            motor.setVelocity(0);
-        }
+    public void setIntakeRunning(boolean top, boolean bottom){
+        intakeRunning = top || bottom;
+
+        topMotor.setVelocity(top ? INTAKE_TARGET_VELOCITY : 0);
+        bottomMotor.setVelocity(bottom ? INTAKE_TARGET_VELOCITY : 0);
+
     }
     /*
      * Method for toggling the intakes to whatever they aren't currently set to. If this is being
@@ -50,7 +51,7 @@ public class Intake extends Subsystem {
      * button press will last multiple frames and immediately toggle off the motors.
      */
     public void toggleIntake(){
-        setIntakeRunning(!intakeRunning());
+        setIntakeRunning(!intakeRunning(), !intakeRunning());
     }
 
     /*
@@ -61,7 +62,8 @@ public class Intake extends Subsystem {
     public void setIntake(double trigger){
         double force = trigger >= 1-triggerDeadzone ? 145.6 : trigger * 145.6;
         addToTelemetry("Intake Force", force);
-        motor.setVelocity(force);
+        topMotor.setVelocity(force);
+        bottomMotor.setVelocity(force);
     }
     /*
      * Initializing the flywheel state to off
@@ -70,7 +72,7 @@ public class Intake extends Subsystem {
     @Override
     public void init(){
         intakeRunning = false;
-        motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        topMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
     @Override
     public void loop(){
