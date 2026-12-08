@@ -50,7 +50,7 @@ public class Robot extends RobotSetup {
         drivetrain = new Mecanum(this, leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive);
         PID = new DrivetrainPID(this);
         odometry = new Odometry(this);
-        intake = new Intake(this, intakeMotor1, intakeMotor2);
+//        intake = new Intake(this, intakeMotor1, intakeMotor2);
         PID.setPIDDriveActive(true);
         color1 = new ColorSensor(this, sensor1);
         color2 = new ColorSensor(this, sensor2);
@@ -63,11 +63,11 @@ public class Robot extends RobotSetup {
         subsystems.add(odometry);
         subsystems.add(PID);
         subsystems.add(drivetrain);
-        subsystems.add(intake);
+//        subsystems.add(intake);
         subsystems.add(color1);
         subsystems.add(transfer);
-        subsystems.add(shooter);
-        subsystems.add(alternator);
+//        subsystems.add(shooter);
+//        subsystems.add(alternator);
 
         for (Subsystem s: subsystems){
             s.init();

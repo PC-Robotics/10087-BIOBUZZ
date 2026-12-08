@@ -43,7 +43,6 @@ public class Transfer extends Subsystem {
         queue[1] = queue[0];
         queue[0] = null;
         servo.setPosition(servoPos += 0.0480);
-        if(isEmpty()) reload();
         alternateShooter();
 
         setServos(queue[2] != null);
@@ -67,7 +66,7 @@ public class Transfer extends Subsystem {
     }
 
     public void alternateShooter(){
-        if(queue[2] != null) robot.shooter.setSize(queue[2]);
+//        if(queue[2] != null) robot.shooter.setSize(queue[2]);
     }
 
     public void reload(){
