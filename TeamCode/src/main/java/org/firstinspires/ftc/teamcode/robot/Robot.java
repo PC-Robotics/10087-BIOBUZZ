@@ -50,24 +50,24 @@ public class Robot extends RobotSetup {
         drivetrain = new Mecanum(this, leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive);
         PID = new DrivetrainPID(this);
         odometry = new Odometry(this);
-//        intake = new Intake(this, intakeMotor1, intakeMotor2);
+        intake = new Intake(this, topIntakeMotor, bottomIntakeMotor);
         PID.setPIDDriveActive(true);
         color1 = new ColorSensor(this, sensor1);
         color2 = new ColorSensor(this, sensor2);
         transferServo1 = new ToggleCRServo(this, transferCRServo1);
         transferServo2 = new ToggleCRServo(this, transferCRServo2);
-        transfer = new Transfer(this, transferServo, color1, color2, transferServo1, transferServo2);
-//        alternator = new ToggleServo(this, alternatorServo, 0.2, 0.8);
-//        shooter = new Shooter(this,flywheel,alternator);
+        alternator = new ToggleServo(this, alternatorServo, 0.2, 0.8);
+        shooter = new Shooter(this,flywheel,alternator);
+        transfer = new Transfer(this, transferServo, color1, color2, shooter);
 
         subsystems.add(odometry);
         subsystems.add(PID);
         subsystems.add(drivetrain);
-//        subsystems.add(intake);
+        subsystems.add(intake);
         subsystems.add(color1);
         subsystems.add(transfer);
-//        subsystems.add(shooter);
-//        subsystems.add(alternator);
+        subsystems.add(shooter);
+        subsystems.add(alternator);
 
         for (Subsystem s: subsystems){
             s.init();

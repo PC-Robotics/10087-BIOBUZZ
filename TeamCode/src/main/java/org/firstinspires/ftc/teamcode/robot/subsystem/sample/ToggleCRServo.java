@@ -13,6 +13,7 @@ public class ToggleCRServo extends Subsystem {
     public ToggleCRServo(Robot robot, CRServo servo) {
         super(robot);
         this.servo = servo;
+        isRunning = false;
     }
 
     public void toggle(){

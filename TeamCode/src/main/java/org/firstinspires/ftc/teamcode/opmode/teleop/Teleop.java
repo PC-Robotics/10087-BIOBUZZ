@@ -13,7 +13,6 @@ public class Teleop extends OpMode {
     protected boolean isFieldCentric = false;
 
     private ElapsedTime driveTimer = new ElapsedTime();
-    private boolean shooting = false;
     private boolean wheelsLocked = false;
 
     @Override
@@ -44,7 +43,6 @@ public class Teleop extends OpMode {
     public void start(){
         robot.start();
         driveTimer.reset();
-        shooting = false;
     }
 
     //used for timers
@@ -78,22 +76,25 @@ public class Teleop extends OpMode {
         if (gamepad1.options) robot.drivetrain.resetYaw();
 
         // CONTROLS
-//        if(gamepad1.right_trigger >= Intake.triggerDeadzone){
-//            robot.intake.setIntake(gamepad1.right_trigger);
-//        }
-//        else if(gamepad1.left_trigger >= Intake.triggerDeadzone){
-//            robot.intake.setIntake(-gamepad1.left_trigger);
-//        }
-//        else {
-//            robot.intake.setIntake(0);
-//        }
+        if(gamepad1.right_trigger >= Intake.triggerDeadzone){
+            robot.intake.setIntake(gamepad1.right_trigger);
+        }
+        else if(gamepad1.left_trigger >= Intake.triggerDeadzone){
+            robot.intake.setIntake(-gamepad1.left_trigger);
+        }
+        else {
+            robot.intake.setIntake(0);
+        }
 
         if (gamepad1.dpadUpWasPressed()) robot.transfer.incrementTransfer();
         if (gamepad1.dpadDownWasPressed()) robot.transfer.decrementTransfer();
-        if (gamepad1.circleWasPressed()) robot.transfer.toggleSensor();
+        if (gamepad1.circleWasPressed()) robot.alternator.toggle();
         if (gamepad1.triangleWasPressed()) robot.transfer.reload();
-        if (gamepad1.squareWasPressed()) robot.transfer.toggleServos();
-//        if (gamepad1.crossWasPressed()) robot.intake.setIntakeRunning(true, false);
+        if (gamepad1.squareWasPressed()) {
+            robot.transferServo1.toggle();
+            robot.transferServo2.toggle();
+        }
+        if (gamepad1.crossWasPressed()) robot.intake.setIntakeRunning(true, false);
 
 
         /*

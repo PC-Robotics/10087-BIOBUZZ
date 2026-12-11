@@ -1,17 +1,16 @@
 package org.firstinspires.ftc.teamcode.robot.subsystem.custom;
 
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
-import org.firstinspires.ftc.teamcode.robot.subsystem.sample.ToggleCRServo;
 
 public class Transfer extends Subsystem {
     private final Servo servo;
     private final ColorSensor sensor1, sensor2;
-    private final ToggleCRServo servo1,servo2;
+//    private final ToggleCRServo servo1,servo2;
+    private final Shooter shooter;
     private final BallType[] queue = new BallType[3];
     private double servoPos;
     private boolean sensorActive;
@@ -19,14 +18,13 @@ public class Transfer extends Subsystem {
     private double ballDetectTime = -1;
 
 
-    public Transfer(Robot robot, Servo servo, ColorSensor sensor1, ColorSensor sensor2, ToggleCRServo servo1, ToggleCRServo servo2){
+    public Transfer(Robot robot, Servo servo, ColorSensor sensor1, ColorSensor sensor2, Shooter shooter){
         super(robot);
         this.servo = servo;
         this.sensor1 = sensor1;
         this.sensor2 = sensor2;
+        this.shooter = shooter;
         timer.reset();
-        this.servo1 = servo1;
-        this.servo2 = servo2;
     }
     public BallType getTypeAtIndex(int index){
         return queue[index];
@@ -45,7 +43,7 @@ public class Transfer extends Subsystem {
         servo.setPosition(servoPos += 0.0480);
         alternateShooter();
 
-        setServos(queue[2] != null);
+//        setShooter(queue[2] != null);
     }
     public void decrementTransfer(){
         queue[0] = queue[1];
@@ -56,17 +54,15 @@ public class Transfer extends Subsystem {
     public void toggleSensor(){
         sensorActive = !sensorActive;
     }
-    public void toggleServos(){
-        servo1.toggle();
-        servo2.toggle();
+    public void toggleShooter(){
+        shooter.toggleShooter();
     }
-    public void setServos(boolean on){
-        servo1.setRunning(on);
-        servo2.setRunning(on);
+    public void setShooter(boolean on){
+        shooter.setShooterRunning(on);
     }
 
     public void alternateShooter(){
-//        if(queue[2] != null) robot.shooter.setSize(queue[2]);
+        if(queue[2] != null) robot.shooter.setSize(queue[2]);
     }
 
     public void reload(){
