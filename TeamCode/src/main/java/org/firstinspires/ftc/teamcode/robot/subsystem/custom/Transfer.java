@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.robot.Subsystem;
 public class Transfer extends Subsystem {
     private final Servo servo;
     private final ColorSensor sensor1, sensor2;
-//    private final ToggleCRServo servo1,servo2;
+    //    private final ToggleCRServo servo1,servo2;
     private final Shooter shooter;
     private final BallType[] queue = new BallType[3];
     private double servoPos;
@@ -40,7 +40,7 @@ public class Transfer extends Subsystem {
         queue[2] = queue[1];
         queue[1] = queue[0];
         queue[0] = null;
-        servo.setPosition(servoPos += 0.0480);
+        servo.setPosition(servoPos += 0.053);
         alternateShooter();
 
 //        setShooter(queue[2] != null);
@@ -49,7 +49,8 @@ public class Transfer extends Subsystem {
         queue[0] = queue[1];
         queue[1] = queue[2];
         queue[2] = null;
-        servo.setPosition(servoPos -= 0.0480);
+        servo.setPosition(servoPos -= 0.053
+        );
     }
     public void toggleSensor(){
         sensorActive = !sensorActive;
@@ -76,7 +77,7 @@ public class Transfer extends Subsystem {
 
     @Override
     public void init(){
-        servoPos = 0;
+        servoPos = 0.025;
         queue[0] = null;
         queue[1] = null;
         queue[2] = null;

@@ -60,10 +60,10 @@ public class Intake extends Subsystem {
      * method snaps to max velocity if trigger depression is within a deadzone of 1.
      */
     public void setIntake(double trigger){
-        double force = trigger >= 1-triggerDeadzone ? 145.6 : trigger * 145.6;
-        addToTelemetry("Intake Force", force);
-        topMotor.setVelocity(force);
-        bottomMotor.setVelocity(force);
+        //double force = trigger >= 1-triggerDeadzone ? 145.6 : trigger * 145.6;
+        //addToTelemetry("Intake Force", force);
+        topMotor.setPower(trigger);
+        bottomMotor.setPower(trigger);
     }
     /*
      * Initializing the flywheel state to off
@@ -72,7 +72,7 @@ public class Intake extends Subsystem {
     @Override
     public void init(){
         intakeRunning = false;
-        topMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        //topMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
     @Override
     public void loop(){

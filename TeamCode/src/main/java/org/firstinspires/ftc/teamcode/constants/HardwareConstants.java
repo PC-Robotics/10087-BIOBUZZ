@@ -10,7 +10,7 @@ public class HardwareConstants {
      * velocity. Here we are setting the target, and minimum velocity that the launcher should run
      * at. The minimum velocity is a threshold for determining when to fire.
      */
-    public static final double FLYWHEEL_TARGET_VELOCITY = 2000; // old 1125
+    public static final double FLYWHEEL_TARGET_VELOCITY = 1300; // old 1125
     public static final double FLYWHEEL_MIN_VELOCITY = 1990; // old: 2300
 
     public static final double INTAKE_TARGET_VELOCITY = 1500*1.1;

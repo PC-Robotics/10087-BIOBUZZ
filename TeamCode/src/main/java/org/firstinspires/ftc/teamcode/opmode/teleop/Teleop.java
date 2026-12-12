@@ -95,6 +95,7 @@ public class Teleop extends OpMode {
             robot.transferServo2.toggle();
         }
         if (gamepad1.crossWasPressed()) robot.intake.setIntakeRunning(true, false);
+        if (gamepad1.leftBumperWasPressed()) robot.shooter.toggleShooter();
 
 
         /*

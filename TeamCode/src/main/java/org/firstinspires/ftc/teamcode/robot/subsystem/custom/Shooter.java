@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.Subsystem;
 import org.firstinspires.ftc.teamcode.robot.subsystem.sample.ToggleServo;
 
+import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.FLYWHEEL_TARGET_VELOCITY;
 import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.INTAKE_TARGET_VELOCITY;
 
 /*
@@ -40,7 +41,7 @@ public class Shooter extends Subsystem {
     public void setShooterRunning(boolean on){
         shooterRunning = on;
         if (on) {
-            motor.setVelocity(INTAKE_TARGET_VELOCITY);
+            motor.setVelocity(FLYWHEEL_TARGET_VELOCITY);
         } else {
             motor.setVelocity(0);
         }
