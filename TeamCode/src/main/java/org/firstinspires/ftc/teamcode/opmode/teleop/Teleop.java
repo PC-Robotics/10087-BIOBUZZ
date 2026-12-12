@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.constants.HardwareConstants;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.robot.subsystem.custom.Intake;
 
@@ -82,8 +83,9 @@ public class Teleop extends OpMode {
         else if(gamepad1.left_trigger >= Intake.triggerDeadzone){
             robot.intake.setIntake(-gamepad1.left_trigger);
         }
-        else {
+        else if (!robot.intake.intakeRunning()){
             robot.intake.setIntake(0);
+            robot.intake.setTopIntake(0.4);
         }
 
         if (gamepad1.dpadUpWasPressed()) robot.transfer.incrementTransfer();
@@ -94,8 +96,17 @@ public class Teleop extends OpMode {
             robot.transferServo1.toggle();
             robot.transferServo2.toggle();
         }
+        if(gamepad1.dpadLeftWasPressed()){
+            HardwareConstants.FLYWHEEL_TARGET_VELOCITY-=100;
+            robot.shooter.setShooterRunning(true);
+        }
+        if(gamepad1.dpadRightWasPressed()){
+            HardwareConstants.FLYWHEEL_TARGET_VELOCITY+=100;
+            robot.shooter.setShooterRunning(true);
+        }
         if (gamepad1.crossWasPressed()) robot.intake.setIntakeRunning(true, false);
         if (gamepad1.leftBumperWasPressed()) robot.shooter.toggleShooter();
+        if (gamepad1.rightBumperWasPressed()) robot.shooter.shoot();
 
 
         /*

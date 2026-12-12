@@ -41,8 +41,8 @@ public class Intake extends Subsystem {
     public void setIntakeRunning(boolean top, boolean bottom){
         intakeRunning = top || bottom;
 
-        topMotor.setVelocity(top ? INTAKE_TARGET_VELOCITY : 0);
-        bottomMotor.setVelocity(bottom ? INTAKE_TARGET_VELOCITY : 0);
+        topMotor.setPower(top ? INTAKE_TARGET_VELOCITY : 0);
+        bottomMotor.setPower(bottom ? INTAKE_TARGET_VELOCITY : 0);
 
     }
     /*
@@ -64,6 +64,9 @@ public class Intake extends Subsystem {
         //addToTelemetry("Intake Force", force);
         topMotor.setPower(trigger);
         bottomMotor.setPower(trigger);
+    }
+    public void setTopIntake(double force){
+        topMotor.setPower(force);
     }
     /*
      * Initializing the flywheel state to off

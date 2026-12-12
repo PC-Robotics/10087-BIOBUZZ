@@ -9,6 +9,8 @@ import org.firstinspires.ftc.teamcode.robot.subsystem.sample.ToggleServo;
 
 import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.FLYWHEEL_TARGET_VELOCITY;
 import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.INTAKE_TARGET_VELOCITY;
+import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.NECTAR_VELOCITY;
+import static org.firstinspires.ftc.teamcode.constants.HardwareConstants.POLLEN_VELOCITY;
 
 /*
  * This class handles everything related to the two continuous rotation servos on the front of the
@@ -69,6 +71,35 @@ public class Shooter extends Subsystem {
      * Initializing the flywheel state to off
      * Setting motor mode
      */
+    public void shoot(){
+        BallType nextBall = robot.transfer.getTypeAtIndex(2);
+        if (nextBall==null) nextBall = BallType.POLLEN;
+        int targetVelocity;
+        switch (nextBall){
+            case NECTAR:
+                targetVelocity = NECTAR_VELOCITY;
+                break;
+            default:
+                targetVelocity = POLLEN_VELOCITY;
+                break;
+        }
+        if (motor.getVelocity() > targetVelocity - 150 && motor.getVelocity() < targetVelocity + 150){
+            setSize(nextBall);
+            robot.transfer.setShooter(true);
+            if(nextBall == BallType.POLLEN )robot.transfer.incrementTransfer();
+            robot.transfer.setBootsRunning(true);
+            robot.transfer.queue[2] = null;
+        } else {
+            switch (nextBall){
+                case NECTAR:
+                    motor.setVelocity(NECTAR_VELOCITY);
+                    break;
+                default:
+                    motor.setVelocity(POLLEN_VELOCITY);
+                    break;
+            }
+        }
+    }
     @Override
     public void init(){
         shooterRunning = false;
